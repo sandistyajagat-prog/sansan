@@ -251,6 +251,67 @@
       100% { transform: translateY(0) scale(1, 1); }
     }
 
+    .panda-button.jumping .panda-body-group { animation: pandaJump 0.72s ease-in-out infinite; }
+
+    @keyframes pandaJump {
+      0%, 100% { transform: translateY(0) scale(1.06, 0.92); }
+      18% { transform: translateY(4px) scale(1.08, 0.9); }
+      50% { transform: translateY(-34px) scale(0.94, 1.08); }
+      82% { transform: translateY(0) scale(1.03, 0.97); }
+    }
+
+    .panda-button.crying .panda-body-group { animation: pandaSad 1.8s ease-in-out infinite; }
+
+    @keyframes pandaSad {
+      0%, 100% { transform: translateY(5px) scaleY(0.97) rotate(-1.2deg); }
+      25% { transform: translateY(7px) scaleY(0.96) rotate(1.2deg); }
+      50% { transform: translateY(5px) scaleY(0.97) rotate(-1.2deg); }
+      75% { transform: translateY(8px) scaleY(0.955) rotate(1deg); }
+    }
+
+    .tear {
+      transform-box: fill-box;
+      opacity: 0;
+      animation: tearFall 1.3s ease-in infinite;
+    }
+    .tear.d2 { animation-delay: 0.65s; }
+
+    @keyframes tearFall {
+      0% { transform: translateY(0) scale(0.6); opacity: 0; }
+      20% { opacity: 0.95; transform: translateY(2px) scale(1); }
+      100% { transform: translateY(34px) scale(0.9); opacity: 0; }
+    }
+
+    .bowl-prop.offer { animation: bowlOffer 1.3s ease-in-out infinite; }
+
+    @keyframes bowlOffer {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-7px) scale(1.06); }
+    }
+
+    .intro-wave {
+      font-size: 2.2rem;
+      display: inline-block;
+      transform-origin: 70% 70%;
+      animation: handWave 1.2s ease-in-out infinite;
+      margin-bottom: 0.3rem;
+    }
+
+    @keyframes handWave {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(18deg); }
+      40% { transform: rotate(-12deg); }
+      60% { transform: rotate(16deg); }
+      80% { transform: rotate(-6deg); }
+    }
+
+    .intro-sub {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
     .ear-l { transform-origin: 94px 76px; animation: earWiggleL 4.8s ease-in-out infinite; }
     .ear-r { transform-origin: 206px 76px; animation: earWiggleR 5.3s ease-in-out infinite; }
 
@@ -501,9 +562,9 @@
       </div>
 
       <div class="step-pill" id="stepPill" aria-live="polite">
-        <span id="stepText">1/2</span>
+        <span id="stepText">Hai ✨</span>
         <div class="step-dots">
-          <span class="step-dot active" id="dot1"></span>
+          <span class="step-dot" id="dot1"></span>
           <span class="step-dot" id="dot2"></span>
         </div>
       </div>
@@ -511,7 +572,7 @@
 
     <section class="panda-stage">
       <div id="speechBubble" class="speech-bubble" role="status" aria-live="polite">
-        Halo Zya Cantik! Jawab yaa~ 🐼💕
+        Hy Zya Cantik! 👋💕
       </div>
 
       <div id="pandaBtn" class="panda-button" role="button" tabindex="0" aria-label="Sentuh panda lucu Zya Cantik">
@@ -630,7 +691,11 @@
               <circle cx="178.5" cy="133" r="2.3" fill="#FFFFFF" />
               <ellipse cx="193" cy="139" rx="3.2" ry="2" fill="#A0E7FF" opacity="0.9" />
 
-              <path d="M140 160 Q145 155 150 159 Q155 155 160 160" fill="none" stroke="#382B29" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M139 165 Q150 150 161 165 Q150 160 139 165 Z" fill="#FF6B95" stroke="#382B29" stroke-width="2.4" stroke-linejoin="round" />
+              <path class="tear" d="M110 140 q-5 8 0 12 q5 -4 0 -12z" fill="#8EDBFF" />
+              <path class="tear d2" d="M110 140 q-5 8 0 12 q5 -4 0 -12z" fill="#8EDBFF" />
+              <path class="tear" d="M190 140 q-5 8 0 12 q5 -4 0 -12z" fill="#8EDBFF" />
+              <path class="tear d2" d="M190 140 q-5 8 0 12 q5 -4 0 -12z" fill="#8EDBFF" />
             </g>
 
             <g id="expr-overjoyed" class="expr-layer">
@@ -660,7 +725,14 @@
     </section>
 
     <section class="card-viewport">
-      <article id="cardQ1" class="step-card is-active" aria-label="Pertanyaan 1">
+      <article id="cardIntro" class="step-card is-active" aria-label="Sapaan">
+        <span class="intro-wave">👋</span>
+        <h1 class="question-title" style="margin-bottom:0.4rem">Hy Zya Cantik!</h1>
+        <p class="intro-sub">Ada 2 pertanyaan kecil buat kamu~</p>
+        <button type="button" id="btnStart" class="btn-love" style="flex:none;width:70%">Mulai 💕</button>
+      </article>
+
+      <article id="cardQ1" class="step-card" aria-label="Pertanyaan 1">
         <span class="question-tag">Pertanyaan 1</span>
         <h1 class="question-title">Zya lagi apa??</h1>
         <div class="options-grid">
@@ -710,6 +782,8 @@
       const dot1 = document.getElementById('dot1');
       const dot2 = document.getElementById('dot2');
 
+      const cardIntro = document.getElementById('cardIntro');
+      const btnStart = document.getElementById('btnStart');
       const cardQ1 = document.getElementById('cardQ1');
       const cardQ2 = document.getElementById('cardQ2');
       const cardResult = document.getElementById('cardResult');
@@ -732,6 +806,25 @@
 
       let isTransitioning = false;
       let bounceTimer = null;
+      let introStarted = false;
+      let celebrateTimer = null;
+
+      function clearMood() {
+        pandaBtn.classList.remove('jumping', 'crying');
+        bowlProp.classList.remove('offer');
+        clearInterval(celebrateTimer);
+      }
+
+      function startQuestions() {
+        if (introStarted) return;
+        introStarted = true;
+        isTransitioning = true;
+        showSpeech('Pertanyaan pertama yaa~ 🐼✨');
+        bouncePanda(10);
+        updateProgress(1);
+        switchCard(cardIntro, cardQ1);
+        setTimeout(() => { isTransitioning = false; }, 480);
+      }
 
       const q1Reactions = {
         rebahan: 'Asik santai dulu yaa Zya Cantik~ 💤💕',
@@ -742,15 +835,15 @@
       const q2Results = {
         belum: {
           badge: '🍜',
-          bubble: 'Jangan telat makan yaa Zya~ 🥺🍜',
-          text: 'Kenapa belum makann, makan yaa. Meskipun kerja tp jangan lupa makannn, tetap semangat kerjanya 🥺🍜💕',
+          bubble: 'Huhuhu... kenapa tidak makan, makan ih! 😭🍜',
+          text: 'Kenapa tidak makan, makan ih! 😭 Jangan telat makan yaa, nanti sakit 🍜💕',
           expression: 'pleading',
           showBowl: true
         },
         sudah: {
           badge: '💖',
-          bubble: 'Yeay pinter banget Zya Cantik! 🥰✨',
-          text: 'Alhamdulillah, semangat kerjanya jangan lupa istirahat 🥰✨💖',
+          bubble: 'Nah gitu dong makan, semangat yaaa! 💪🥰',
+          text: 'Nah gitu dong makan, semangat yaaa! 💪🥰✨ Jangan lupa istirahat juga ya 💖',
           expression: 'overjoyed',
           showBowl: false
         }
@@ -869,7 +962,11 @@
       }
 
       function updateProgress(stepNumber) {
-        if (stepNumber === 1) {
+        if (stepNumber === 0) {
+          stepText.textContent = 'Hai ✨';
+          dot1.classList.remove('active');
+          dot2.classList.remove('active');
+        } else if (stepNumber === 1) {
           stepText.textContent = '1/2';
           dot1.classList.add('active');
           dot2.classList.remove('active');
@@ -914,9 +1011,10 @@
           bouncePanda(10);
 
           setTimeout(() => {
-            setPandaExpression('hungry', false);
+            setPandaExpression('hungry', true);
+            bowlProp.classList.add('offer');
             updateProgress(2);
-            showSpeech('Sekarang pertanyaan kedua yaa~ 🍚✨');
+            showSpeech('Nih aku bawain makanan buat Zya~ Mau? 🍜😋');
             switchCard(cardQ1, cardQ2);
 
             setTimeout(() => {
@@ -940,13 +1038,23 @@
             b.classList.toggle('selected', b === btn);
           });
 
+          clearMood();
           setPandaExpression(outcome.expression, outcome.showBowl);
           showSpeech(outcome.bubble);
+          if (answer === 'sudah') {
+            pandaBtn.classList.add('jumping');
+            celebrateTimer = setInterval(() => {
+              const rc = pandaBtn.getBoundingClientRect();
+              triggerHeartBurst(rc.left + rc.width / 2, rc.top + rc.height / 3, 8);
+            }, 720);
+          } else {
+            pandaBtn.classList.add('crying');
+          }
           resultBadge.textContent = outcome.badge;
           resultMessage.textContent = outcome.text;
           updateProgress(3);
 
-          bouncePanda(answer === 'sudah' ? 24 : 10);
+          if (answer === 'sudah') bouncePanda(24);
 
           setTimeout(() => {
             switchCard(cardQ2, cardResult);
@@ -977,6 +1085,7 @@
           b.classList.remove('selected');
         });
 
+        clearMood();
         setPandaExpression('curious', false);
         updateProgress(1);
         showSpeech('Halo lagi Zya Cantik! Jawab ulang yaa~ 🐼💕');
@@ -988,9 +1097,14 @@
         }, 480);
       });
 
+      btnStart.addEventListener('click', startQuestions);
+
+      // Greeting: panda waves, bursts of hearts, then auto-continue to Question 1
       setTimeout(() => {
         speechBubble.classList.add('visible');
+        bouncePanda(14);
       }, 350);
+      setTimeout(startQuestions, 3600);
     })();
   </script>
 </body>
