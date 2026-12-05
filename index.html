@@ -289,6 +289,90 @@
       50% { transform: translateY(-7px) scale(1.06); }
     }
 
+    /* ---- Intro: panda chases butterflies ---- */
+    .panda-button.chasing {
+      animation: pandaRun 4.2s ease-in-out infinite;
+    }
+
+    .panda-button.chasing .panda-svg {
+      animation: runHop 0.36s ease-in-out infinite;
+      transform-origin: 50% 90%;
+    }
+
+    @keyframes pandaRun {
+      0%, 100% { transform: translateX(-88px) rotate(-7deg); }
+      50% { transform: translateX(88px) rotate(7deg); }
+    }
+
+    @keyframes runHop {
+      0%, 100% { transform: translateY(0) scale(1.03, 0.96); }
+      50% { transform: translateY(-11px) scale(0.98, 1.03); }
+    }
+
+    .butterfly-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.6s ease, transform 0.8s var(--ease-smooth);
+    }
+
+    .panda-stage.intro-mode .butterfly-layer { opacity: 1; }
+    .panda-stage:not(.intro-mode) .butterfly-layer { transform: translateY(-60px); }
+
+    .butterfly {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      margin-left: -18px;
+      animation: butterflyPathA 4.2s ease-in-out infinite;
+      animation-delay: -0.55s;
+    }
+
+    .butterfly.b2 {
+      top: 38%;
+      animation-name: butterflyPathB;
+      animation-duration: 5.1s;
+      animation-delay: -0.2s;
+    }
+
+    .butterfly-inner { animation: butterflyBob 0.9s ease-in-out infinite; }
+    .butterfly.b2 .butterfly-inner { animation-duration: 0.7s; }
+
+    @keyframes butterflyPathA {
+      0%, 100% { transform: translate(-125px, 6px); }
+      25% { transform: translate(0px, -42px); }
+      50% { transform: translate(125px, -4px); }
+      75% { transform: translate(0px, -30px); }
+    }
+
+    @keyframes butterflyPathB {
+      0%, 100% { transform: translate(100px, -20px); }
+      30% { transform: translate(-20px, 20px); }
+      55% { transform: translate(-110px, -26px); }
+      80% { transform: translate(30px, 6px); }
+    }
+
+    @keyframes butterflyBob {
+      0%, 100% { transform: translateY(-5px) rotate(-8deg); }
+      50% { transform: translateY(6px) rotate(8deg); }
+    }
+
+    .wing {
+      transform-box: view-box;
+      transform-origin: 20px 15px;
+      animation: wingFlap 0.22s ease-in-out infinite alternate;
+    }
+
+    @keyframes wingFlap {
+      0% { transform: scaleX(1); }
+      100% { transform: scaleX(0.28); }
+    }
+
     .intro-wave {
       font-size: 2.2rem;
       display: inline-block;
@@ -570,12 +654,12 @@
       </div>
     </header>
 
-    <section class="panda-stage">
+    <section class="panda-stage intro-mode" id="pandaStage">
       <div id="speechBubble" class="speech-bubble" role="status" aria-live="polite">
         Hy Zya Cantik! 👋💕
       </div>
 
-      <div id="pandaBtn" class="panda-button" role="button" tabindex="0" aria-label="Sentuh panda lucu Zya Cantik">
+      <div id="pandaBtn" class="panda-button chasing" role="button" tabindex="0" aria-label="Sentuh panda lucu Zya Cantik">
         <div class="panda-glow"></div>
 
         <svg class="panda-svg" viewBox="0 0 300 270" xmlns="http://www.w3.org/2000/svg">
@@ -722,6 +806,29 @@
           </g>
         </svg>
       </div>
+
+      <div class="butterfly-layer" aria-hidden="true">
+        <div class="butterfly b1" style="width:38px">
+          <div class="butterfly-inner">
+            <svg viewBox="0 0 40 32" width="38" height="30" xmlns="http://www.w3.org/2000/svg">
+              <g class="wing"><path d="M20 15 C8 0 0 6 4 14 C6 20 14 20 20 15Z" fill="#FFB3C6"/><path d="M20 15 C10 22 8 31 14 30 C19 29 20 20 20 15Z" fill="#FF6B95"/></g>
+              <g class="wing"><path d="M20 15 C32 0 40 6 36 14 C34 20 26 20 20 15Z" fill="#FFB3C6"/><path d="M20 15 C30 22 32 31 26 30 C21 29 20 20 20 15Z" fill="#FF6B95"/></g>
+              <ellipse cx="20" cy="16" rx="1.5" ry="6.5" fill="#4A3531"/>
+              <path d="M19.5 10 Q17 4 14 3 M20.5 10 Q23 4 26 3" stroke="#4A3531" stroke-width="1" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="butterfly b2" style="width:30px">
+          <div class="butterfly-inner">
+            <svg viewBox="0 0 40 32" width="30" height="24" xmlns="http://www.w3.org/2000/svg">
+              <g class="wing"><path d="M20 15 C8 0 0 6 4 14 C6 20 14 20 20 15Z" fill="#C8B6FF"/><path d="M20 15 C10 22 8 31 14 30 C19 29 20 20 20 15Z" fill="#8E7CFF"/></g>
+              <g class="wing"><path d="M20 15 C32 0 40 6 36 14 C34 20 26 20 20 15Z" fill="#C8B6FF"/><path d="M20 15 C30 22 32 31 26 30 C21 29 20 20 20 15Z" fill="#8E7CFF"/></g>
+              <ellipse cx="20" cy="16" rx="1.5" ry="6.5" fill="#4A3531"/>
+              <path d="M19.5 10 Q17 4 14 3 M20.5 10 Q23 4 26 3" stroke="#4A3531" stroke-width="1" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="card-viewport">
@@ -782,6 +889,7 @@
       const dot1 = document.getElementById('dot1');
       const dot2 = document.getElementById('dot2');
 
+      const pandaStage = document.getElementById('pandaStage');
       const cardIntro = document.getElementById('cardIntro');
       const btnStart = document.getElementById('btnStart');
       const cardQ1 = document.getElementById('cardQ1');
@@ -819,7 +927,21 @@
         if (introStarted) return;
         introStarted = true;
         isTransitioning = true;
-        showSpeech('Pertanyaan pertama yaa~ 🐼✨');
+
+        // Settle the panda smoothly back to center
+        const current = getComputedStyle(pandaBtn).transform;
+        pandaBtn.classList.remove('chasing');
+        pandaBtn.style.transition = 'none';
+        pandaBtn.style.transform = current === 'none' ? '' : current;
+        void pandaBtn.offsetWidth;
+        pandaBtn.style.transition = 'transform 0.6s var(--ease-smooth)';
+        pandaBtn.style.transform = 'translateX(0) rotate(0deg)';
+        setTimeout(() => {
+          pandaBtn.style.transition = '';
+          pandaBtn.style.transform = '';
+        }, 700);
+        pandaStage.classList.remove('intro-mode');
+        showSpeech('Yuk mulai! Pertanyaan pertama yaa~ 🐼✨');
         bouncePanda(10);
         updateProgress(1);
         switchCard(cardIntro, cardQ1);
@@ -1104,7 +1226,9 @@
         speechBubble.classList.add('visible');
         bouncePanda(14);
       }, 350);
-      setTimeout(startQuestions, 3600);
+      setTimeout(() => {
+        if (!introStarted) showSpeech('Eh ada kupu-kupu! Tunggu akuu~ 🦋🐼');
+      }, 2600);
     })();
   </script>
 </body>
